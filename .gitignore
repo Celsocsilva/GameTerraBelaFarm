@@ -14,3 +14,9 @@ credentials/
 *.p12
 *.mobileprovision
 *.blend1
+
+# Android (template do Godot e saídas do Gradle do plugin)
+android/build/
+android/.build_version
+android-plugins/**/build/
+android-plugins/**/.gradle/

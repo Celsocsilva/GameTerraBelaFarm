@@ -61,6 +61,7 @@ var _banner_timer: SceneTreeTimer
 var _ui_scale := 1.0
 var shop_modal: StoreScreen
 var settings_modal: FarmSettingsModal
+var account_prompt: AccountPrompt
 var settings_button: SettingsButton
 var wallet_bar: HudWalletBar
 var modal_layer: CanvasLayer
@@ -99,6 +100,10 @@ func _ready() -> void:
     settings_modal.name = "FarmSettingsModal"
     modal_root.add_child(settings_modal)
     settings_modal.language_changed.connect(func(_locale: String) -> void: shop_modal.refresh_language())
+    # TBF-MVP-02/03: escolha entre fazendas (conta já ligada / save de outro aparelho).
+    account_prompt = AccountPrompt.new()
+    account_prompt.name = "AccountPrompt"
+    modal_root.add_child(account_prompt)
     reward_popup.collected.connect(_on_reward_collected)
     layout()
 
@@ -281,7 +286,7 @@ func _on_settings_pressed() -> void:
 
 ## Alguma modal (loja ou configurações) aberta por cima do jogo.
 func is_modal_open() -> bool:
-    return (shop_modal != null and shop_modal.is_shop_open()) or (settings_modal != null and settings_modal.is_open())
+    return (shop_modal != null and shop_modal.is_shop_open()) or (settings_modal != null and settings_modal.is_open()) or (account_prompt != null and account_prompt.is_open())
 
 func _on_store_pressed() -> void:
     if settings_modal and settings_modal.is_open():

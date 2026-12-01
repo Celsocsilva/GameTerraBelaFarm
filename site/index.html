@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TerraBela Farm — sua fazenda aconchegante no celular</title>
+<meta name="description" content="TerraBela Farm: plante, colha, venda no balcão, contrate ajudantes e cuide das vacas. Jogo de fazenda para Android.">
+<meta property="og:title" content="TerraBela Farm">
+<meta property="og:description" content="Plante, colha e faça sua fazenda crescer. Em breve no Google Play.">
+<meta property="og:image" content="img/hero.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<style>
+:root{--leaf:#3f7d32;--leaf-2:#6fb35d;--sun:#f4a23a;--soil:#613817;--cream:#fff7e6;--ink:#2b2a1f;--muted:#6b6656}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream)}
+a{color:var(--leaf)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;gap:12px;padding:14px 0}
+header.top img{width:44px;height:44px;border-radius:12px}
+header.top b{font-size:19px;color:var(--soil)}
+header.top nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
+header.top nav a{text-decoration:none;color:var(--soil)}
+.hero{position:relative;border-radius:22px;overflow:hidden;min-height:440px;display:flex;align-items:flex-end;
+  background:#7cb35a url(img/hero.jpg) center/cover no-repeat;box-shadow:0 18px 40px rgba(60,40,10,.22)}
+.hero .panel{margin:24px;max-width:560px;background:rgba(255,247,230,.93);border-radius:18px;padding:24px 26px;backdrop-filter:blur(4px)}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,4.4vw,42px);line-height:1.15;color:var(--soil)}
+.hero p{margin:0 0 16px;color:#4a4636}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--leaf);color:#fff;padding:11px 18px;border-radius:999px;font-weight:700;text-decoration:none}
+.badge small{font-weight:400;opacity:.85}
+section{padding:46px 0}
+h2{font-size:26px;color:var(--soil);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 14px rgba(60,40,10,.08)}
+.card .ic{font-size:30px}
+.card h3{margin:8px 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.about p{color:#4a4636}
+footer{background:var(--soil);color:#f5e7cc;padding:28px 0;font-size:14px}
+footer a{color:#ffd9a0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+footer .links{display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:760px){header.top nav{display:none}.hero{min-height:380px}.hero .panel{margin:14px;padding:18px}.about{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="img/icon-256.png" alt="Ícone do TerraBela Farm">
+    <b>TerraBela Farm</b>
+    <nav><a href="#jogo">O jogo</a><a href="#sobre">Sobre</a><a href="#privacidade">Privacidade</a></nav>
+  </header>
+
+  <div class="hero">
+    <div class="panel">
+      <h1>Sua fazenda aconchegante, no seu ritmo</h1>
+      <p>Plante tomates, milho e abóboras, colha, venda no balcão para os clientes da vila e veja a TerraBela crescer.</p>
+      <span class="badge">Em breve no Google Play <small>· Android</small></span>
+    </div>
+  </div>
+</div>
+
+<section id="jogo">
+  <div class="wrap">
+    <h2>O que você faz na TerraBela</h2>
+    <div class="grid">
+      <div class="card"><div class="ic">🌱</div><h3>Plante e colha</h3><p>Semeie a lanço, acompanhe cada fase das plantas e colha tudo antes do próximo plantio.</p></div>
+      <div class="card"><div class="ic">🧺</div><h3>Venda no balcão</h3><p>Leve as caixas ao balcão, atenda a fila de clientes e recolha o dinheiro das vendas.</p></div>
+      <div class="card"><div class="ic">👩‍🌾</div><h3>Contrate ajudantes</h3><p>Ajudantes colhem, empilham e replantam por você. Melhore cada um com o tempo.</p></div>
+      <div class="card"><div class="ic">🐄</div><h3>Cuide das vacas</h3><p>Alimente o curral com milho, recolha o leite e aumente o rebanho.</p></div>
+      <div class="card"><div class="ic">🌲</div><h3>Madeira e estações</h3><p>Corte eucaliptos, venda as toras e veja a fazenda mudar com as estações.</p></div>
+      <div class="card"><div class="ic">☁️</div><h3>Seu progresso salvo</h3><p>Comece sem cadastro. Vincule sua conta Google ou Facebook para recuperar a fazenda em outro aparelho.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" style="background:#fff">
+  <div class="wrap about">
+    <div>
+      <h2>Sobre</h2>
+      <p>TerraBela Farm é um jogo de fazenda e gerenciamento feito no Brasil, pensado para partidas curtas e tranquilas no celular. Sem pressa e sem urgência artificial: você planta, colhe e faz a fazenda prosperar.</p>
+      <p>Desenvolvido pela <b>Skyplan Brasil Ltda</b>.</p>
+    </div>
+    <img src="img/hero.jpg" alt="Cena do jogo TerraBela Farm" style="width:100%;border-radius:16px">
+  </div>
+</section>
+
+<section id="privacidade">
+  <div class="wrap">
+    <h2>Privacidade</h2>
+    <p>Você pode jogar sem cadastro. Explicamos quais dados o jogo guarda, para quê e como pedir a exclusão:</p>
+    <p><a href="https://celsocsilva.github.io/GameTerraBelaFarm/privacidade.html">Política de privacidade</a> ·
+       <a href="https://celsocsilva.github.io/GameTerraBelaFarm/exclusao-de-dados.html">Como excluir seus dados</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Skyplan Brasil Ltda · TerraBela Farm</span>
+    <span class="links">
+      <a href="https://celsocsilva.github.io/GameTerraBelaFarm/privacidade.html">Privacidade</a>
+      <a href="https://celsocsilva.github.io/GameTerraBelaFarm/exclusao-de-dados.html">Exclusão de dados</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

@@ -115,7 +115,7 @@ func _on_sale_completed(_customer: Customer, crates: int, _units: int, _money: i
     add_progress(Kind.SELL_CRATES, crates)
 
 func _on_wallet_changed(_balance: int, delta: int) -> void:
-    if not _granting:
+    if not _granting and not (_wallet != null and _wallet.correcting):
         add_progress(Kind.COLLECT_MONEY, delta)
 
 func to_dict() -> Dictionary:

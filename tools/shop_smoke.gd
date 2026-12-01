@@ -40,14 +40,18 @@ func _run() -> void:
     world.harvest_controller.enabled = false
     world.customer_queue.set_process(false)
     world.sales_controller.set_process(false)
-    var shop := world.hud.shop_modal
+    # O botão da loja do HUD abre a Store V2 (StoreScreen, testada em store_v2_smoke). Este teste
+    # continua cobrindo a modal de catálogo por categorias (FarmShopModal), montada na camada de modais.
+    var shop := (load("res://scenes/ui/shop/FarmShopModal.tscn") as PackedScene).instantiate() as FarmShopModal
+    world.hud.modal_layer.get_node("ModalRoot").add_child(shop)
+    await process_frame
     if shop == null or shop.is_shop_open():
         return _fail("modal inicial inexistente ou aberta")
 
     var before := world.wallet.get_balance()
-    world.hud.store_button.pressed.emit()
+    shop.open_shop()
     if not shop.is_shop_open() or shop.get_selected_product_id() != "iap_vip_week":
-        return _fail("abertura pelo botão da loja")
+        return _fail("abertura da loja por categorias")
     await process_frame
     await process_frame
     var area := Rect2(Vector2.ZERO, shop.size)

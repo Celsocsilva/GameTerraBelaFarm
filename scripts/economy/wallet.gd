@@ -6,6 +6,13 @@ class_name Wallet
 ## para restaurar um save.
 
 signal balance_changed(balance: int, delta: int)
+## TBF-MVP-04: cada ganho/gasto do jogo (não as correções do servidor), para o
+## WalletSync enviar ao ledger. currency = &"cash" ou &"gold".
+signal transaction(currency: StringName, amount: int, source: StringName)
+
+## true enquanto o saldo é ajustado para o valor do servidor (não é ganho nem
+## gasto do jogador: missões e o envio ao ledger ignoram).
+var correcting := false
 
 var _balance := 0
 ## Registro para testes: {"amount", "source"} de cada entrada/saída.
@@ -19,6 +26,7 @@ func add(amount: int, source: StringName = &"") -> void:
         return
     _balance += amount
     history.append({"amount": amount, "source": source})
+    transaction.emit(&"cash", amount, source)
     balance_changed.emit(_balance, amount)
 
 func can_afford(amount: int) -> bool:
@@ -30,6 +38,7 @@ func spend(amount: int, reason: StringName = &"") -> bool:
         return false
     _balance -= amount
     history.append({"amount": -amount, "source": reason})
+    transaction.emit(&"cash", -amount, reason)
     balance_changed.emit(_balance, -amount)
     return true
 
@@ -59,6 +68,7 @@ func add_gold(amount: int, source: StringName = &"") -> void:
         return
     _gold += amount
     gold_history.append({"amount": amount, "source": source})
+    transaction.emit(&"gold", amount, source)
     gold_changed.emit(_gold, amount)
 
 func spend_gold(amount: int, reason: StringName = &"") -> bool:
@@ -66,6 +76,7 @@ func spend_gold(amount: int, reason: StringName = &"") -> bool:
         return false
     _gold -= amount
     gold_history.append({"amount": -amount, "source": reason})
+    transaction.emit(&"gold", -amount, reason)
     gold_changed.emit(_gold, -amount)
     return true
 
@@ -75,3 +86,11 @@ func set_gold(value: int) -> void:
     _gold = target
     if delta != 0:
         gold_changed.emit(_gold, delta)
+
+## TBF-MVP-04: ajusta para o saldo do servidor (+ o que ainda não foi enviado).
+## Não conta como ganho/gasto: não move missões nem gera nova operação.
+func apply_server_balance(cash: int, gold: int) -> void:
+    correcting = true
+    set_balance(cash)
+    set_gold(gold)
+    correcting = false

@@ -1585,6 +1585,7 @@ func _build_dairy() -> void:
     cow_shop = HELPER_HIRING_SCRIPT.new() as HelperHiring
     cow_shop.name = "CowShop"
     cow_shop.fixed_cost = DairyConfig.COW_PRICE
+    cow_shop.spend_source = &"cow"
     cow_shop.max_grade = DairyConfig.MAX_EXTRA_COWS
     cow_shop.requirement_every_grade = true
     add_child(cow_shop)

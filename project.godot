@@ -11,17 +11,18 @@ config_version=5
 [application]
 
 config/name="TerraBela Farm"
-config/icon="res://assets/icons/ico_terrabelafarm.png"
 run/main_scene="res://scenes/core/loading_screen.tscn"
-boot_splash/bg_color=Color(0.96, 0.72, 0.42, 1)
-boot_splash/image="res://assets/ui/loading/loading_screen.png"
-boot_splash/stretch_mode=4
-boot_splash/show_image=true
 config/features=PackedStringArray("4.7", "Mobile")
+boot_splash/bg_color=Color(0.96, 0.72, 0.42, 1)
+boot_splash/stretch_mode=4
+boot_splash/image="res://assets/ui/loading/loading_screen.png"
+config/icon="res://assets/icons/ico_terrabelafarm.png"
 
 [autoload]
 
 App="*res://scripts/core/app.gd"
+Session="*res://scripts/services/session_service.gd"
+GameSave="*res://scripts/services/game_save.gd"
 
 [display]
 
@@ -35,7 +36,7 @@ window/handheld/orientation=4
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/meshy-godot-plugin/plugin.cfg")
+enabled=PackedStringArray("res://addons/meshy-godot-plugin/plugin.cfg", "res://addons/terrabela_auth/plugin.cfg")
 
 [internationalization]
 
@@ -48,3 +49,9 @@ renderer/rendering_method="mobile"
 textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/directional_shadow/size.mobile=4096
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality.mobile=2
+
+[terrabela]
+
+api/base_url="https://skyplan.com.br/terrabelafarm_app/api/v1"
+api/base_url_debug="http://localhost/terrabelafarm_app/api/v1"
+auth/google_server_client_id="1016122121490-bfa8d0a8cio6t68pnubiriqja13ec6n0.apps.googleusercontent.com"

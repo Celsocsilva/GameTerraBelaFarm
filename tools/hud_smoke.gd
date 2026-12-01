@@ -44,7 +44,7 @@ func _run() -> void:
         return _fail("FarmHUD ausente")
     if world.get_node_or_null("HUD/VirtualJoystick") == null or world.farmer.joystick_path != NodePath("../HUD/VirtualJoystick"):
         return _fail("joystick fora do HUD")
-    for path in ["Root/PlayerLevelPanel", "Root/MissionPanel", "Root/Counters/WalletBar", "Root/Counters/TomatoCounter", "Root/Counters/CrateCounter", "Root/StoreButton", "Root/SettingsButton", "ModalLayer/ModalRoot/FarmShopModal", "ModalLayer/ModalRoot/FarmSettingsModal", "Root/RewardPopup", "Root/InfoBanner"]:
+    for path in ["Root/PlayerLevelPanel", "Root/MissionPanel", "Root/Counters/WalletBar", "Root/Counters/TomatoCounter", "Root/Counters/CrateCounter", "Root/StoreButton", "Root/SettingsButton", "ModalLayer/ModalRoot/StoreScreen", "ModalLayer/ModalRoot/FarmSettingsModal", "Root/RewardPopup", "Root/InfoBanner"]:
         if hud.get_node_or_null(path) == null:
             return _fail("componente ausente: " + path)
 
@@ -207,7 +207,7 @@ func _run() -> void:
     hud.store_button.pressed.emit()
     if hud.shop_modal == null or not hud.shop_modal.is_shop_open():
         return _fail("botão da loja não abriu a modal")
-    if hud.shop_modal.get_selected_product_id() != "speed_growth":
+    if hud.shop_modal.get_selected_product_id() != String(StoreCatalog.PRODUCT_IDS[0]):
         return _fail("produto inicial da loja")
     if world.wallet.get_balance() != shop_balance_before:
         return _fail("abrir loja modificou saldo")
