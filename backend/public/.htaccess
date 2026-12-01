@@ -1,0 +1,38 @@
+# TerraBela Farm API - Apache (hospedagem compartilhada)
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Pastas internas do backend (quando ficam dentro desta pasta pública): nunca servir nem executar
+    RewriteRule ^(src|bin|config|database|docs|storage|deploy|tests|credentials)(/|$) - [F,L]
+    # Força HTTPS (exceto ambiente local de QA: localhost e IPs de rede interna)
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|10\.|192\.168\.)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+    # Repassa o cabeçalho Authorization ao PHP (CGI/FastCGI costuma descartá-lo)
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    # Tudo que não for arquivo real vai para o front controller
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Nunca servir arquivos de configuração
+<FilesMatch "^(app-path\.php|\.env.*|.*\.sql|.*\.log|.*\.json|.*\.md|.*\.gz|.*\.enc|.*_token\.txt)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
