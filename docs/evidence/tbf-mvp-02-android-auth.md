@@ -46,3 +46,17 @@ agora em pasta única, sem sobrescrever o `.htaccess` público), exemplos e docu
   o CHECK implícito `json_valid` do MariaDB contado como constraint sem descrição no dicionário de dados).
 - Jogo: todos os smokes em `tools/*_smoke.gd` passam; `hud_smoke`, `shop_smoke` e `farm003_smoke` foram atualizados para a loja V2.
 - `tools/account_save_smoke.gd` (conta, save, carteira) contra o QA no novo endereço.
+
+## Facebook no app (01/12/2026, continuação)
+
+- Meta: App ID `1719113143017648`, Graph API v27.0, modo Desenvolvimento, só `public_profile`. Plataforma Android cadastrada
+  por Celso: pacote `com.terrabela.farm`, classe `com.godot.game.GodotAppLauncher` (activity-alias de lançamento do Godot 4.7),
+  hash `US/Ydx3lMJQu9k3NL0mVXATDUr8=` (debug e release usam o mesmo `TerraBelaFarm.keystore`).
+- Plugin `TerraBelaAuth`: `facebook_login()` com o Facebook Login SDK (`com.facebook.android:facebook-login:18.0.0`), sinal
+  `facebook_result(ok, access_token, error)`, resultado recebido por `onMainActivityResult`.
+- Exportação (`addons/terrabela_auth/export_plugin.gd`): App ID (`fb<id>`, para o Android não ler como inteiro) e Client Token
+  vêm do `project.godot` (`terrabela/auth/facebook_app_id`, `facebook_client_token`, públicos por definição da Meta);
+  `AutoLogAppEventsEnabled=false`, `AdvertiserIDCollectionEnabled=false` e remoção das permissões de publicidade que o SDK traz (`AD_ID`, `ACCESS_ADSERVICES_*`, Install Referrer). APK conferido com aapt2: só `INTERNET` e `ACCESS_NETWORK_STATE`. App Secret só no servidor.
+- Jogo: `AuthProviders` só oferece o Facebook com plugin + App ID; o botão deixa de mostrar "em breve" sozinho.
+- Servidor: `debug_token` usa `FACEBOOK_GRAPH_VERSION` (padrão `v27.0`, antes fixo em `v21.0`).
+- Testes: backend 384 verificações, 0 falhas; 28 smokes do jogo passando. Teste no celular real: pendente (Celso).

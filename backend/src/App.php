@@ -86,7 +86,12 @@ final class App
         $this->limiter = new RateLimiter($this->db, $this->clock, $appKey);
         $jwks = new JwksCache($http, $this->clock, $storage === null ? null : $storage . '/cache');
         $google = new GoogleIdTokenVerifier($jwks, $this->clock);
-        $facebook = new FacebookTokenVerifier($http, $config->optional('FACEBOOK_APP_ID'), $config->optional('FACEBOOK_APP_SECRET'));
+        $facebook = new FacebookTokenVerifier(
+            $http,
+            $config->optional('FACEBOOK_APP_ID'),
+            $config->optional('FACEBOOK_APP_SECRET'),
+            $config->optional('FACEBOOK_GRAPH_VERSION') ?? FacebookTokenVerifier::DEFAULT_GRAPH_VERSION
+        );
         $play = new GooglePlayClient($http, $this->clock, $config->optional('GOOGLE_PLAY_SERVICE_ACCOUNT_FILE'), $config->str('ANDROID_PACKAGE_NAME', 'com.terrabela.farm'));
         $fcm = new FcmClient($http, $this->clock, $config->optional('FCM_SERVICE_ACCOUNT_FILE'), $config->optional('FCM_PROJECT_ID'));
         $this->campaigns = new CampaignService($this->db, $this->clock, $fcm, $config->int('PUSH_PROMO_WEEKLY_CAP', 3));

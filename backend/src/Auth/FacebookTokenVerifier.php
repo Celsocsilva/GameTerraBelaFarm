@@ -9,11 +9,14 @@ use TerraBela\Http\ApiException;
 /** Valida o access token do Facebook Login no Graph API (debug_token) com o app token do servidor. */
 final class FacebookTokenVerifier
 {
+    /** Mesma versão configurada no app da Meta (Meta for Developers → Configurações → Avançado). */
+    public const DEFAULT_GRAPH_VERSION = 'v27.0';
+
     public function __construct(
         private HttpClient $http,
         private ?string $appId,
         private ?string $appSecret,
-        private string $graphVersion = 'v21.0',
+        private string $graphVersion = self::DEFAULT_GRAPH_VERSION,
     ) {
     }
 

@@ -154,6 +154,11 @@ Tudo numa pasta só, `C:\xampp\htdocs	errabelafarm_app` (http://localhost/terrab
 `php bin/local-deploy.php C:/xampp/htdocs/terrabelafarm_app` (não mexe nos `.env*`). Exige Apache com
 `AllowOverride All` (padrão do XAMPP e do cPanel).
 
+**Atualização automática do QA:** rode uma vez `sh tools/qa/install_hooks.sh` (na raiz do repositório). Depois de cada
+commit, merge/pull, troca de branch ou rebase, o Git chama `tools/qa/sync_qa.sh`, que publica o backend em
+`C:/xampp/htdocs/terrabelafarm_app` e o `site/` em `C:/xampp/htdocs/terrabelafarm` (os `.env*` não são tocados; as migrations
+rodam sozinhas na primeira chamada à API). `TBF_QA_SYNC=0` desliga numa operação. O Apache e o MySQL do XAMPP precisam estar ligados.
+
 ## 7. Depois, quando for ligar cada integração
 
 | Integração | O que preencher no `.env` | Onde obter |
