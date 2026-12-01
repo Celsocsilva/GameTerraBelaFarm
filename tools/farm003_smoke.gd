@@ -221,7 +221,7 @@ func _test_languages() -> void:
     var expected := {
         "pt_BR": {"mission": "Colher tomates", "reward": "Prêmio", "level": "Nível 1", "sign": "Abóbora", "shop": "Loja da Fazenda", "store": "Loja", "banner": "Mochila cheia! Leve as caixas ao Balcão de vendas.", "helper": "Ajudante", "sale": "2 caixas", "money": "Faltam 40 para o ajudante."},
         "es": {"mission": "Cosechar tomates", "reward": "Premio", "level": "Nivel 1", "sign": "Calabaza", "shop": "Tienda de la Granja", "store": "Tienda", "banner": "¡Mochila llena! Lleva las cajas al puesto de ventas.", "helper": "Ayudante", "sale": "2 cajas", "money": "Faltan 40 para el ayudante."},
-        "en": {"mission": "Harvest tomatoes", "reward": "Reward", "level": "Level 1", "sign": "Pumpkin", "shop": "Farm Shop", "store": "Shop", "banner": "Backpack full! Take the crates to the sales stall.", "helper": "Helper", "sale": "2 crates", "money": "You need 40 more for the helper."},
+        "en": {"mission": "Harvest tomatoes", "reward": "Reward", "level": "Level 1", "sign": "Pumpkin", "shop": "Farm Store", "store": "Shop", "banner": "Backpack full! Take the crates to the sales stall.", "helper": "Helper", "sale": "2 crates", "money": "You need 40 more for the helper."},
     }
     world.harvest_inventory.set_amount(&"tomato", world.harvest_inventory.get_capacity())
     await process_frame

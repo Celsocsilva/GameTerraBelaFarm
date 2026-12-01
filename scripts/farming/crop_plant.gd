@@ -65,6 +65,9 @@ const PRECOMPUTED_TEXTURE_SIZE := Vector2(1254, 1254)
 
 var stage_index := -1
 var planted_at := 0.0
+## TBF-MVP-03: segundos de crescimento já acumulados antes de planted_at
+## (planta restaurada de um save, incluindo o tempo com o jogo fechado).
+var growth_offset := 0.0
 var sprite: Sprite3D
 ## Ponto de onde os frutos se desprendem (meio da copa, onde estão os tomates).
 var harvest_origin_marker: Marker3D
@@ -95,10 +98,24 @@ func initialize(new_cell_id: String, timestamp: float) -> void:
 func _process(_delta: float) -> void:
 	if planted_at <= 0.0 or is_harvested:
 		return
-	var elapsed := Time.get_ticks_msec() / 1000.0 - planted_at
+	var elapsed := get_growth_elapsed()
 	var next_index := stage_for_elapsed(elapsed)
 	if next_index != stage_index:
 		_update_stage(next_index)
+
+## Segundos de crescimento desde o plantio (0 se congelada por ferramenta).
+func get_growth_elapsed() -> float:
+	if planted_at <= 0.0:
+		return 0.0
+	return Time.get_ticks_msec() / 1000.0 - planted_at + growth_offset
+
+## Segundos de crescimento em que o estágio `index` começa.
+func elapsed_for_stage(index: int) -> float:
+	var scale := 1.0 if accelerated_test_mode else 10.0
+	var total := 0.0
+	for i in mini(mini(index, stage_durations.size()), STAGES.size() - 1):
+		total += stage_durations[i] * scale
+	return total
 
 ## Estágio correspondente a elapsed segundos desde o plantio.
 func stage_for_elapsed(elapsed: float) -> int:

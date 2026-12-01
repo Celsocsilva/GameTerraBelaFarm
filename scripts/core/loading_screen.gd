@@ -123,6 +123,13 @@ func _build_world() -> void:
     _state = 1
     var packed := ResourceLoader.load_threaded_get(TARGET_SCENE) as PackedScene
     _world = packed.instantiate()
+    # TBF-MVP-02/03: com o mundo montado, restaura o save local e inicia a
+    # sessão/Cloud Save (só no jogo; os testes montam o mundo sem esta tela).
+    if _world is FarmWorld and not Services.is_test_run():
+        _world.ready.connect(func() -> void:
+            var saves := Services.game_save()
+            if saves:
+                saves.attach_world(_world as FarmWorld), CONNECT_ONE_SHOT)
     # Irmão desta tela, para continuar existindo quando ela for liberada.
     get_tree().root.add_child.call_deferred(_world)
 

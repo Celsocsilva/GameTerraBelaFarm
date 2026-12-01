@@ -30,6 +30,8 @@ var material_units := 0
 ## substitui a tabela do HelperConfig), teto próprio e material cobrado em
 ## TODA compra (não só na contratação inicial).
 var fixed_cost := -1
+## TBF-MVP-04: origem dos gastos desta contratação no ledger (vacas: &"cow").
+var spend_source: StringName = &"helper"
 var max_grade := HelperConfig.MAX_GRADE
 var requirement_every_grade := false
 
@@ -136,11 +138,11 @@ func try_buy(wallet: Wallet) -> bool:
     if requires_material() and not has_initial_requirement():
         requirement_failed.emit(requirement_item, get_missing_requirement_crates())
         return false
-    if not wallet.spend(cost, &"helper"):
+    if not wallet.spend(cost, spend_source):
         purchase_failed.emit(cost)
         return false
     if not _consume_initial_requirement():
-        wallet.add(cost, &"helper_refund")
+        wallet.add(cost, StringName(String(spend_source) + "_refund"))
         return false
     paid = 0
     grade += 1
@@ -163,7 +165,7 @@ func pay(wallet: Wallet, amount: int = 1) -> int:
     # carteira estivesse vazia nessa hora (ou o dinheiro fosse gasto em outra
     # plataforma), a contratação ficava presa em "falta 1". Agora o preço soma
     # até 100/100 e fica guardado; quando os fardos completam, contrata sozinho.
-    if units <= 0 or not wallet.spend(units, &"helper"):
+    if units <= 0 or not wallet.spend(units, spend_source):
         return 0
     paid += units
     paid_changed.emit(paid, get_next_cost())

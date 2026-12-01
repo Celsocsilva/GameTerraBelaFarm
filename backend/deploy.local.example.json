@@ -1,0 +1,10 @@
+{
+  "host": "ftp.skyplan.com.br",
+  "port": 21,
+  "user": "USUARIO_FTP",
+  "password": "",
+  "remote_root": "",
+  "public_dir": "public_html/terrabelafarm_app",
+  "private_dir": "public_html/terrabelafarm_app",
+  "base_url": "https://skyplan.com.br/terrabelafarm_app"
+}

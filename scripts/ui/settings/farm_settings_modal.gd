@@ -26,6 +26,10 @@ var _close_button: Button
 var _language_buttons: Dictionary = {}
 var _sound_button: Button
 var _volume_slider: HSlider
+## TBF-MVP-02/03: conta (visitante / Google / Facebook) e estado do save na nuvem.
+var _account_status: Label
+var _provider_buttons: Dictionary = {}
+var _account_busy := false
 
 func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -34,6 +38,13 @@ func _ready() -> void:
     resized.connect(_layout)
     _card.minimum_size_changed.connect(_layout)
     visible = false
+    var session := Services.session()
+    if session:
+        session.state_changed.connect(func(_s: int) -> void: _refresh_account())
+        session.provider_finished.connect(_on_provider_finished)
+    var saves := Services.game_save()
+    if saves:
+        saves.status_changed.connect(func(_s: String) -> void: _refresh_account())
 
 func open_settings() -> void:
     _refresh()
@@ -161,7 +172,88 @@ func _build_ui() -> void:
     _volume_slider.value_changed.connect(func(value: float) -> void: FarmSettings.set_volume(value))
     sound_row.add_child(_volume_slider)
 
+    body.add_child(_label("ACCOUNT_TITLE", 20))
+    _account_status = _label("", 16)
+    _account_status.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+    _account_status.name = "AccountStatus"
+    _account_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    body.add_child(_account_status)
+    var providers_row := HBoxContainer.new()
+    providers_row.add_theme_constant_override("separation", 8)
+    body.add_child(providers_row)
+    for provider in AuthProviders.PROVIDERS:
+        var button := Button.new()
+        button.name = "Link_" + provider
+        button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+        button.custom_minimum_size = Vector2(130, 50)
+        button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        button.add_theme_font_size_override("font_size", 16)
+        for state in ["font_color", "font_hover_color", "font_focus_color", "font_disabled_color"]:
+            button.add_theme_color_override(state, Color.WHITE)
+        button.pressed.connect(press_provider.bind(provider))
+        providers_row.add_child(button)
+        _provider_buttons[provider] = button
+
+## Toca no botão do provedor (também usado pelos testes).
+func press_provider(provider: String) -> void:
+    var session := Services.session()
+    if session == null or _account_busy or session.is_linked(provider):
+        return
+    _account_busy = true
+    _refresh_account()
+    await session.link_provider(provider)
+    _account_busy = false
+    _refresh_account()
+
+func get_account_text() -> String:
+    return _account_status.text if _account_status else ""
+
+func _on_provider_finished(result: Dictionary) -> void:
+    var code := String(result.get("code", ""))
+    var key: String = {
+        "linked": "ACCOUNT_LINKED_OK",
+        "logged_in": "ACCOUNT_SWITCHED_OK",
+        "kept_current_farm": "ACCOUNT_KEPT_OK",
+        "provider_unavailable": "ACCOUNT_PROVIDER_SOON",
+        "offline": "ACCOUNT_OFFLINE",
+        "canceled": "ACCOUNT_CANCELED",
+    }.get(code, "ACCOUNT_LINK_FAILED")
+    _refresh_account(tr(key))
+
+func _refresh_account(note: String = "") -> void:
+    var session := Services.session()
+    var saves := Services.game_save()
+    if _account_status == null or session == null or saves == null:
+        return
+    var lines: Array[String] = []
+    var who := tr("ACCOUNT_GUEST") if session.is_guest_only() else tr("ACCOUNT_LINKED_WITH") % ", ".join(PackedStringArray(session.linked.map(func(p: String) -> String: return AccountPrompt._provider_name(p))))
+    lines.append(who)
+    var save_key: String = {
+        "synced": "SAVE_STATUS_SYNCED", "pending": "SAVE_STATUS_PENDING", "syncing": "SAVE_STATUS_SYNCING",
+        "offline": "SAVE_STATUS_OFFLINE", "conflict": "SAVE_STATUS_CONFLICT", "error": "SAVE_STATUS_ERROR",
+    }.get(saves.status, "SAVE_STATUS_LOCAL")
+    lines.append(tr(save_key))
+    if note != "":
+        lines.append(note)
+    _account_status.text = "
+".join(lines)
+    for provider in _provider_buttons:
+        var button: Button = _provider_buttons[provider]
+        var linked := session.is_linked(provider)
+        var available := session.is_provider_available(provider)
+        button.text = (tr("ACCOUNT_PROVIDER_LINKED") if linked else tr("ACCOUNT_PROVIDER_LINK")) % AccountPrompt._provider_name(provider)
+        if not linked and not available:
+            button.text += " · " + tr("ACCOUNT_SOON")
+        button.disabled = linked or _account_busy or not available or not session.is_online()
+        var color := GREEN if linked else (Color("#4f86e8") if provider == "google" else Color("#3b5998"))
+        if button.disabled and not linked:
+            color = Color("#b4aa91")
+        button.add_theme_stylebox_override("normal", _style(color, WOOD, 2, 12))
+        button.add_theme_stylebox_override("disabled", _style(color, WOOD, 2, 12))
+        button.add_theme_stylebox_override("hover", _style(color.lightened(0.12), WOOD, 2, 12))
+
 func _refresh() -> void:
+    _refresh_account()
     var current := FarmSettings.current_locale()
     for locale in _language_buttons:
         var button: Button = _language_buttons[locale]

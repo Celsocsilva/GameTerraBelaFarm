@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.terrabela.auth'
+    compileSdk 36
+    buildToolsVersion '36.1.0'
+
+    defaultConfig {
+        minSdk 24
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    // Copia o AAR para o addon do Godot depois de compilar (debug e release).
+    libraryVariants.all { variant ->
+        variant.outputs.all { output ->
+            def name = variant.name
+            def task = tasks.register("copy${name.capitalize()}AarToAddon", Copy) {
+                from output.outputFile
+                into "$rootDir/../../addons/terrabela_auth/bin"
+                rename { "terrabela-auth-${name}.aar" }
+            }
+            variant.assembleProvider.configure { finalizedBy task }
+        }
+    }
+}
+
+dependencies {
+    // A biblioteca do Godot vem do próprio motor no app: só para compilar.
+    compileOnly 'org.godotengine:godot:4.7.2.stable'
+    // As mesmas versões vão no app pelo addon (addons/terrabela_auth/export_plugin.gd).
+    implementation 'androidx.credentials:credentials:1.3.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+}

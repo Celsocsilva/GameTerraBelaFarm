@@ -120,3 +120,33 @@ COW_SHOP_COUNT,%d/%d,%d/%d,%d/%d
 COW_BOUGHT,Vaca nova no curral! Agora são %d vacas dando leite.,¡Vaca nueva en el corral! Ahora son %d vacas dando leche.,New cow in the pen! Now %d cows are giving milk.
 COW_NO_MONEY,Faltam %d para a vaca.,Faltan %d para la vaca.,You need %d more for the cow.
 COWS_HUNGRY,As vacas estão com fome! Encoste na cerca do curral com caixas de milho.,¡Las vacas tienen hambre! Acércate a la cerca del corral con cajas de maíz.,The cows are hungry! Walk up to the pen fence with corn crates.
+ACCOUNT_TITLE,Conta,Cuenta,Account
+ACCOUNT_GUEST,Visitante (sem cadastro). Vincule uma conta para recuperar a fazenda em outro aparelho.,Invitado (sin registro). Vincula una cuenta para recuperar la granja en otro dispositivo.,Guest (no sign-up). Link an account to recover your farm on another device.
+ACCOUNT_LINKED_WITH,Fazenda vinculada a: %s,Granja vinculada a: %s,Farm linked to: %s
+ACCOUNT_PROVIDER_LINK,Vincular %s,Vincular %s,Link %s
+ACCOUNT_PROVIDER_LINKED,%s ✓,%s ✓,%s ✓
+ACCOUNT_SOON,em breve,pronto,soon
+ACCOUNT_LINKED_OK,Conta vinculada! A fazenda pode ser recuperada em outro aparelho.,¡Cuenta vinculada! Puedes recuperar la granja en otro dispositivo.,Account linked! Your farm can be recovered on another device.
+ACCOUNT_SWITCHED_OK,Você entrou na outra fazenda. A anterior ficou guardada neste aparelho.,Entraste en la otra granja. La anterior quedó guardada en este dispositivo.,You switched to the other farm. The previous one is kept on this device.
+ACCOUNT_KEPT_OK,Tudo certo: você continua nesta fazenda.,Listo: sigues en esta granja.,All set: you stay on this farm.
+ACCOUNT_PROVIDER_SOON,Esse login chega em breve nesta versão.,Este inicio de sesión llegará pronto.,This sign-in is coming soon.
+ACCOUNT_OFFLINE,Sem conexão. Tente de novo quando estiver online.,Sin conexión. Inténtalo de nuevo cuando estés en línea.,No connection. Try again when you are online.
+ACCOUNT_CANCELED,Login cancelado.,Inicio de sesión cancelado.,Sign-in canceled.
+ACCOUNT_LINK_FAILED,Não foi possível vincular agora.,No se pudo vincular ahora.,Could not link right now.
+ACCOUNT_CONFLICT_TITLE,Essa conta já tem uma fazenda,Esta cuenta ya tiene una granja,This account already has a farm
+ACCOUNT_CONFLICT_TEXT,A conta %s já está ligada a outra fazenda. Nada será misturado.\nEsta fazenda: %s\nOutra fazenda: %s,La cuenta %s ya está ligada a otra granja. No se mezclará nada.\nEsta granja: %s\nOtra granja: %s,The %s account is already linked to another farm. Nothing will be merged.\nThis farm: %s\nOther farm: %s
+ACCOUNT_KEEP_THIS_FARM,Ficar nesta,Quedarme en esta,Stay here
+ACCOUNT_USE_OTHER_FARM,Entrar na outra,Entrar en la otra,Open the other
+ACCOUNT_FARM_LINE,"save nº %d, de %s","guardado n.º %d, de %s","save #%d, from %s"
+SAVE_CONFLICT_TITLE,Fazenda mudou em outro aparelho,La granja cambió en otro dispositivo,Farm changed on another device
+SAVE_CONFLICT_TEXT,Qual fazenda você quer manter? A outra fica guardada como cópia.\nEste aparelho: %s\nNuvem: %s,¿Qué granja quieres mantener? La otra queda guardada como copia.\nEste dispositivo: %s\nNube: %s,Which farm do you want to keep? The other one is kept as a copy.\nThis device: %s\nCloud: %s
+SAVE_KEEP_DEVICE,Este aparelho,Este dispositivo,This device
+SAVE_USE_CLOUD,Usar a nuvem,Usar la nube,Use the cloud
+SAVE_LINE,"nível %d, $%d, salvo em %s","nivel %d, $%d, guardado el %s","level %d, $%d, saved %s"
+SAVE_STATUS_LOCAL,Progresso salvo neste aparelho.,Progreso guardado en este dispositivo.,Progress saved on this device.
+SAVE_STATUS_SYNCED,Salvo na nuvem.,Guardado en la nube.,Saved to the cloud.
+SAVE_STATUS_PENDING,Salvo no aparelho; enviando para a nuvem em instantes.,Guardado en el dispositivo; se enviará a la nube en breve.,Saved on device; uploading to the cloud shortly.
+SAVE_STATUS_SYNCING,Enviando para a nuvem...,Enviando a la nube...,Uploading to the cloud...
+SAVE_STATUS_OFFLINE,"Sem conexão: salvo neste aparelho, envia quando voltar.","Sin conexión: guardado aquí, se enviará al volver.","Offline: saved here, uploads when back online."
+SAVE_STATUS_CONFLICT,Escolha qual fazenda manter.,Elige qué granja mantener.,Choose which farm to keep.
+SAVE_STATUS_ERROR,Salvo no aparelho; a nuvem recusou o envio.,Guardado aquí; la nube rechazó el envío.,Saved here; the cloud rejected the upload.

@@ -1,0 +1,15 @@
+.env
+deploy.local.json
+public/app-path.php
+storage/logs/*
+storage/cache/*
+!storage/logs/.gitkeep
+!storage/cache/.gitkeep
+credentials/
+dist/
+storage/backups/*
+!storage/backups/.htaccess
+.env.test
+.env.local
+.env.staging
+.env.production
