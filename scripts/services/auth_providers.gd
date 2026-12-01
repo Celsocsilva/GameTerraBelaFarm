@@ -4,8 +4,8 @@ class_name AuthProviders
 ## backend validar. O jogo nunca confia na identidade declarada pelo app: só
 ## repassa o token, e o servidor confere assinatura, emissor, audience e nonce.
 ##
-## A parte nativa fica num plugin Android (singleton "TerraBelaAuth"), ainda a
-## construir no spike de Credential Manager / Facebook SDK. Contrato esperado:
+## A parte nativa fica no plugin Android "TerraBelaAuth" (android-plugins/terrabela-auth:
+## Credential Manager para o Google, Facebook Login SDK para o Facebook). Contrato:
 ##   google_sign_in(server_client_id: String, nonce: String)
 ##       -> sinal google_result(ok: bool, id_token: String, error: String)
 ##   facebook_login()
@@ -17,6 +17,8 @@ const PLUGIN_SINGLETON := "TerraBelaAuth"
 ## Client ID "Web" do Google Cloud usado como audience do ID token (público,
 ## não é segredo). Preencher em Project Settings quando o projeto Google existir.
 const SETTING_GOOGLE_CLIENT_ID := "terrabela/auth/google_server_client_id"
+## App ID do Facebook (público). Sem ele a exportação não põe o SDK no manifest.
+const SETTING_FACEBOOK_APP_ID := "terrabela/auth/facebook_app_id"
 const PROVIDERS: Array[String] = ["google", "facebook"]
 const TIMEOUT_SECONDS := 120.0
 
@@ -36,11 +38,14 @@ func is_available(provider: String) -> bool:
     if provider == "google":
         return plugin.has_method("google_sign_in") and google_client_id() != ""
     if provider == "facebook":
-        return plugin.has_method("facebook_login")
+        return plugin.has_method("facebook_login") and facebook_app_id() != ""
     return false
 
 static func google_client_id() -> String:
     return String(ProjectSettings.get_setting(SETTING_GOOGLE_CLIENT_ID, "")).strip_edges()
+
+static func facebook_app_id() -> String:
+    return String(ProjectSettings.get_setting(SETTING_FACEBOOK_APP_ID, "")).strip_edges()
 
 ## Abre o fluxo do provedor. Devolve {"ok", "payload" (campos para a API),
 ## "error" ("provider_unavailable" | "canceled" | mensagem do plugin)}.
