@@ -36,10 +36,17 @@ func is_available(provider: String) -> bool:
     if plugin == null:
         return false
     if provider == "google":
-        return plugin.has_method("google_sign_in") and google_client_id() != ""
+        return _plugin_has(plugin, "google_sign_in") and google_client_id() != ""
     if provider == "facebook":
-        return plugin.has_method("facebook_login") and facebook_app_id() != ""
+        return _plugin_has(plugin, "facebook_login") and facebook_app_id() != ""
     return false
+
+## No Android o plugin é um JNISingleton: os métodos Java (@UsedByGodot) não aparecem
+## em has_method(), só em has_java_method(). Fora do Android (testes) vale has_method().
+static func _plugin_has(plugin: Object, method: String) -> bool:
+    if plugin.has_method("has_java_method"):
+        return bool(plugin.call("has_java_method", method))
+    return plugin.has_method(method)
 
 static func google_client_id() -> String:
     return String(ProjectSettings.get_setting(SETTING_GOOGLE_CLIENT_ID, "")).strip_edges()
